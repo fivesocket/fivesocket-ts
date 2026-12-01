@@ -12,7 +12,7 @@ This package has zero runtime dependencies. It uses the platform `fetch` impleme
 npm install fivesocket
 ```
 
-Requires Node.js 18 or newer (or another runtime with global `fetch`).
+Requires Node.js 20 or newer (or another runtime with global `fetch` and `crypto.randomUUID`).
 
 ## Auth
 
