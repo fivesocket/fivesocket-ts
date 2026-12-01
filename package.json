@@ -1,0 +1,55 @@
+{
+    "name": "fivesocket",
+    "version": "0.1.0",
+    "description": "Official TypeScript/JavaScript SDK for the FiveSocket MetaTrader 5 REST API",
+    "license": "MIT",
+    "author": "FiveSocket <hello@fivesocket.com>",
+    "homepage": "https://github.com/fivesocket/fivesocket-ts",
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/fivesocket/fivesocket-ts.git"
+    },
+    "bugs": {
+        "url": "https://github.com/fivesocket/fivesocket-ts/issues"
+    },
+    "keywords": [
+        "fivesocket",
+        "metatrader5",
+        "mt5",
+        "trading",
+        "typescript",
+        "sdk"
+    ],
+    "type": "module",
+    "main": "./dist/index.cjs",
+    "module": "./dist/index.js",
+    "types": "./dist/index.d.ts",
+    "exports": {
+        ".": {
+            "types": "./dist/index.d.ts",
+            "import": "./dist/index.js",
+            "require": "./dist/index.cjs"
+        }
+    },
+    "files": [
+        "dist",
+        "README.md",
+        "LICENSE"
+    ],
+    "engines": {
+        "node": ">=18"
+    },
+    "sideEffects": false,
+    "scripts": {
+        "build": "tsup",
+        "test": "vitest run",
+        "test:watch": "vitest",
+        "prepack": "npm run build"
+    },
+    "devDependencies": {
+        "@types/node": "^22.15.21",
+        "tsup": "^8.5.0",
+        "typescript": "^5.8.3",
+        "vitest": "^3.1.4"
+    }
+}
