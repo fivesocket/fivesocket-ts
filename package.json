@@ -1,10 +1,10 @@
 {
     "name": "fivesocket",
-    "version": "0.1.1",
+    "version": "0.1.2",
     "description": "Official TypeScript/JavaScript SDK for the FiveSocket MetaTrader 5 REST API",
     "license": "MIT",
     "author": "FiveSocket <hello@fivesocket.com>",
-    "homepage": "https://github.com/fivesocket/fivesocket-ts",
+    "homepage": "https://fivesocket.com/mt5-rest-api",
     "repository": {
         "type": "git",
         "url": "git+https://github.com/fivesocket/fivesocket-ts.git"
