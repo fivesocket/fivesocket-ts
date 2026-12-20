@@ -1,6 +1,6 @@
 # fivesocket
 
-Official TypeScript/JavaScript SDK for the [FiveSocket MetaTrader 5 REST API](https://fivesocket.com/mt5-rest-api).
+MetaTrader 5 (MT5) REST API client for TypeScript and JavaScript: the official SDK for the [FiveSocket MT5 REST API](https://fivesocket.com/mt5-rest-api).
 
 Call your MetaTrader 5 account from Node.js, Bun, Deno, Cloudflare Workers, or the browser over HTTPS. No Windows PC, no VPS, no Wine setup, and no open MT5 terminal.
 
