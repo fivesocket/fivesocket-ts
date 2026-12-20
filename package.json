@@ -1,7 +1,7 @@
 {
     "name": "fivesocket",
     "version": "0.1.3",
-    "description": "Official TypeScript/JavaScript SDK for the FiveSocket MetaTrader 5 REST API",
+    "description": "MetaTrader 5 (MT5) REST API client for TypeScript and JavaScript: the official FiveSocket SDK",
     "license": "MIT",
     "author": "FiveSocket <hello@fivesocket.com>",
     "homepage": "https://fivesocket.com/mt5-rest-api",
