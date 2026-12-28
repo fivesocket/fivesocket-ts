@@ -173,17 +173,44 @@ describe("read methods", () => {
         expect(url.searchParams.get("exportToken")).toBe("tok")
     })
 
-    it("listSymbols joins symbol names", async () => {
+    it("listSymbols joins symbol names and preserves suggestions", async () => {
         const { fetchMock, calls } = captureFetch(() => jsonResponse({
             data: [],
-            missing: ["FOO"],
+            missing: ["XAUUSD"],
+            suggestions: { XAUUSD: ["XAUUSDm"] },
         }))
         const client = new FiveSocket({
             apiKey: "k",
             fetch: fetchMock as unknown as typeof fetch,
         })
-        await client.listSymbols("acc_1", ["EURUSD", "XAUUSD"])
+        const result = await client.listSymbols("acc_1", ["EURUSD", "XAUUSD"])
         expect(calls[0]?.url).toContain("symbols=EURUSD%2CXAUUSD")
+        expect(result.suggestions).toEqual({ XAUUSD: ["XAUUSDm"] })
+    })
+
+    it("searchSymbols lists and searches account symbols", async () => {
+        const { fetchMock, calls } = captureFetch(() => jsonResponse({
+            accountId: "acc_1",
+            login: "12345",
+            server: "Broker-Demo",
+            observedAt: "2026-12-28T12:00:00.000Z",
+            latencyMs: 5,
+            data: [{ symbol: "XAUUSDm", description: "Gold vs US Dollar", path: "Metals\\XAUUSDm", tradable: true, tradeMode: 4 }],
+            total: 1,
+            nextCursor: null,
+        }))
+        const client = new FiveSocket({
+            apiKey: "k",
+            fetch: fetchMock as unknown as typeof fetch,
+        })
+        const result = await client.searchSymbols("acc_1", { search: "gold", limit: 10, cursor: "cur_1" })
+        const url = new URL(calls[0]!.url)
+        expect(url.pathname).toBe("/v1/accounts/acc_1/symbols/list")
+        expect(url.searchParams.get("search")).toBe("gold")
+        expect(url.searchParams.get("limit")).toBe("10")
+        expect(url.searchParams.get("cursor")).toBe("cur_1")
+        expect(result.total).toBe(1)
+        expect(result.data[0]?.symbol).toBe("XAUUSDm")
     })
 
     it("getCandles builds candle query", async () => {

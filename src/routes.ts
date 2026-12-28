@@ -13,6 +13,7 @@ export const apiRoutes = {
     historyExport: (accountId: string) => `/v1/accounts/${accountId}/history/export`,
     candles: (accountId: string) => `/v1/accounts/${accountId}/candles`,
     symbols: (accountId: string) => `/v1/accounts/${accountId}/symbols`,
+    symbolList: (accountId: string) => `/v1/accounts/${accountId}/symbols/list`,
     snapshot: (accountId: string) => `/v1/accounts/${accountId}/snapshot`,
     propStatus: (accountId: string) => `/v1/accounts/${accountId}/prop-status`,
     backtests: (accountId: string) => `/v1/accounts/${accountId}/backtests`,

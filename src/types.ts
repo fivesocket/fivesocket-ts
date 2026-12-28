@@ -285,6 +285,27 @@ export type SymbolSpecification = {
 export type SymbolsObservation = AccountObservation & {
     data: SymbolSpecification[]
     missing: string[]
+    suggestions?: Record<string, string[]>
+}
+
+export type SymbolListQuery = {
+    search?: string
+    limit?: number
+    cursor?: string
+}
+
+export type SymbolListEntry = {
+    symbol: string
+    description: string
+    path: string
+    tradable: boolean
+    tradeMode: number
+}
+
+export type SymbolListObservation = AccountObservation & {
+    data: SymbolListEntry[]
+    total: number
+    nextCursor: string | null
 }
 
 export type SnapshotRecentTrades = {
