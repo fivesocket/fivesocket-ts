@@ -81,6 +81,7 @@ export type Position = {
     stopLoss?: string
     takeProfit?: string
     swap: string
+    commission?: string
     magic: string
     comment?: string
 }
@@ -269,6 +270,38 @@ export type HistoryExportQuery = {
 
 export type HistoryExportObservation = DealsObservation | OrdersObservation
 
+export type SymbolCommissionTier = {
+    mode: "money" | "points" | "percent" | "percent_of_profit" | "disabled"
+    currency: string | null
+    per: "deal" | "volume" | "turnover"
+    value: string
+    min: string
+    max: string
+    from: string
+    to: string
+}
+
+export type SymbolCommissionRule = {
+    charged: "instant" | "daily" | "monthly"
+    entry: "in_out" | "in" | "out"
+    direction: "both" | "buy" | "sell"
+    appliesTo: "all" | "profit" | "loss"
+    rangeBy: "volume" | "turnover_money" | "turnover_volume" | "value" | "profit"
+    tiers: SymbolCommissionTier[]
+}
+
+export type SymbolCommissionRoundTrip = {
+    amount: string
+    currency: string
+}
+
+export type SymbolCommission = {
+    status: "available" | "none" | "unavailable"
+    roundTripPerLot: SymbolCommissionRoundTrip | null
+    currencyDigits: number | null
+    rules: SymbolCommissionRule[]
+}
+
 export type SymbolSpecification = {
     symbol: string
     description?: string
@@ -280,6 +313,7 @@ export type SymbolSpecification = {
     currencyBase: string
     currencyProfit: string
     currencyMargin: string
+    commission?: SymbolCommission
 }
 
 export type SymbolsObservation = AccountObservation & {
