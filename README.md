@@ -59,6 +59,8 @@ for (const item of matches.data) {
 
 Leave `search` out to list every symbol a page at a time (`limit` 1 to 1,000, default 100), following `nextCursor` until it is `null`.
 
+Each symbol from `listSymbols` or `listExecutionSymbols` may carry `commission`: the broker's rules (`status`, `roundTripPerLot`, `currencyDigits`, `rules`). Open positions may carry the commission already charged. A missing value means unknown, never free. See [Symbol commissions](https://docs.fivesocket.com/#commissions).
+
 ## Candles
 
 ```ts
