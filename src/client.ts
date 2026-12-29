@@ -30,6 +30,8 @@ import type {
     ServerVerification,
     ServerVerificationRequest,
     Snapshot,
+    SymbolListObservation,
+    SymbolListQuery,
     SymbolsObservation,
     TradesObservation,
     WorkingOrdersObservation,
@@ -268,6 +270,19 @@ export class FiveSocket {
     listSymbols(accountId: string, symbols: string[]): Promise<SymbolsObservation> {
         return this.request("GET", apiRoutes.symbols(accountId), {
             query: { symbols: symbols.join(",") },
+        })
+    }
+
+    searchSymbols(
+        accountId: string,
+        query: SymbolListQuery = {},
+    ): Promise<SymbolListObservation> {
+        return this.request("GET", apiRoutes.symbolList(accountId), {
+            query: {
+                search: query.search,
+                limit: query.limit,
+                cursor: query.cursor,
+            },
         })
     }
 

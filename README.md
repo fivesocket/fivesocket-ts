@@ -45,6 +45,20 @@ const snapshot = await client.getSnapshot(accountId)
 console.log(balance.equity, positions.positions.length, snapshot.recentTrades.data.length)
 ```
 
+## Symbols
+
+Find your broker's exact symbol names (such as `XAUUSDm` or `EURUSD.raw`) before requesting quotes, specifications, or candles:
+
+```ts
+const matches = await client.searchSymbols(accountId, { search: "gold", limit: 5 })
+console.log(matches.total)
+for (const item of matches.data) {
+    console.log(item.symbol, item.tradable, item.description, item.path)
+}
+```
+
+Leave `search` out to list every symbol a page at a time (`limit` 1 to 1,000, default 100), following `nextCursor` until it is `null`.
+
 ## Candles
 
 ```ts
